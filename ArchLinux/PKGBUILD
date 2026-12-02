@@ -19,6 +19,7 @@ optdepends=(
     'nemo: recommended file manager'
     'noto-fonts: recommended fonts'
     'elementary-xfce-icons: recommended icon set'
+    'python: regenerate the GNOME Shell themes (TOOLS/GNOME-SHELL/gen-gnome-shell.py)'
 )
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
