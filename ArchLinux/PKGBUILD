@@ -3,9 +3,9 @@
 
 pkgname=xfce-classiclooks
 epoch=1
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
-pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 45-49, and XFCE4 dark panel classic theme"
+pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 51, and XFCE4 dark panel classic theme"
 arch=('any')
 url="https://github.com/JSkier21/xfce-classiclooks"
 license=('GPL-2.0-only')

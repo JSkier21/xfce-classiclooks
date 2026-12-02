@@ -3,6 +3,30 @@
 - odd minor versions (m.2k+1.r) represent development releases
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+1.0.4
+=====
+- GTK4: ported the gtk-4.0 stylesheets to GTK4 syntax; all 17 themes and every
+  options/*.css now load with zero parse errors under GTK 4.24
+  (-gtk-gradient -> linear/radial-gradient, -gtk-icon-effect -> -gtk-icon-filter,
+  image(url()) unwrapped, GTK3-only style properties removed)
+- GTK4: fixed check/radio buttons drawn as red squares and missing dropdown /
+  menu arrows (GTK4 rejects image(url()))
+- GTK4: new gtk4-widgets.css styling GTK4-only nodes: menubar items, popover
+  menus (popover > contents, modelbutton), window controls (ClassicLooks
+  title-button images), entry/spinbutton text, dropdowns, list/column/grid
+  views, searchbar
+- GTK4: added gtk-dark.css for every theme (dark palette, tabs, toggles,
+  switches and title text)
+- GNOME Shell: themes regenerated for GNOME Shell 51 from the shell's own
+  stylesheet plus a ClassicLooks layer (dark classic panel, light popups,
+  gradient buttons, square corners, per-theme accent). The previous theme used
+  class names that no longer exist and left most of the GNOME 50/51 shell
+  unstyled. Regenerate with ClassicLooks/TOOLS/GNOME-SHELL/gen-gnome-shell.py
+  for other GNOME Shell versions
+- fixed invalid transition lists in pane-separator-autohide.css (GTK3/GTK4)
+  and a missing highlight_button_hover.css import in the button-hover options
+- gtk-4.0/settings.ini: removed keys GTK4 does not support
+
 1.0.3
 =====
 - added XFCE4 dark panel mode support: gtk-dark.css created for all 17 theme

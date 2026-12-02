@@ -1,14 +1,14 @@
 Everything below was quickly put together, and primariy based upon the work of Virgil Mager, and their xfce-classiclooks theme set. 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~ This file last changed in version 1.0.3 ~
+~ This file last changed in version 1.0.4 ~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ABOUT
 =====
 ClassicLooks is a Gtk+ theme aimed at providing increased consistency across the most commonly used GUI toolkits (Gtk2/3/4, Qt4/5/6, wxWidgets2/3, OpenOffice3/4, LibreOffice6); additionally, ClassicLooks tries to be "compatible" with the default Gtk3 theme 'Adwaita' in the sense that an application GUI designed to look good on Adwaita should also look good on ClassicLooks.
 
-ClassicLooks supports the XFCE desktop (the XFCE panels and the XFWM4 window manager) and the GNOME desktop (GNOME Shell 45-49); support for other desktop environments and/or window managers is planned for future releases.
+ClassicLooks supports the XFCE desktop (the XFCE panels and the XFWM4 window manager) and the GNOME desktop (GNOME Shell 51; regenerate for other versions with ClassicLooks/TOOLS/GNOME-SHELL/gen-gnome-shell.py); support for other desktop environments and/or window managers is planned for future releases.
 
 ClassicLooks relies upon, and/or is derived from:
 - Xfce Evolution Theme (http://xfce-evolution.sourceforge.net)
@@ -16,7 +16,7 @@ ClassicLooks relies upon, and/or is derived from:
 - Qt5 Style Plugins (qt5/6)
 - Gtk4 native CSS engine (gtk4)
 - Qt6 style support via qt6ct (qt6)
-- GNOME Shell CSS theming (gnome-shell 45-49)
+- GNOME Shell CSS theming (gnome-shell 51)
 
 
 INSTALL/UNINSTALL
