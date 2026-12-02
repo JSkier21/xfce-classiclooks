@@ -62,7 +62,7 @@ modelbutton.flat radio:indeterminate,
 menu menuitem check:checked,
 modelbutton.flat check:checked,
 .menuitem.button.flat check:checked {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/check-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/check-symbolic.svg")); }
 
 popover.background menu menuitem check:checked,
 popover.background modelbutton.flat check:checked,
@@ -81,11 +81,11 @@ popover.background .menuitem.button.flat radio:checked:hover {
 popover.background menu menuitem check:checked,
 popover.background modelbutton.flat check:checked,
 popover.background .menuitem.button.flat check:checked {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/check-symbolic.png"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/check-symbolic.png")); }
 popover.background menu menuitem check:checked:hover,
 popover.background modelbutton.flat check:checked:hover,
 popover.background .menuitem.button.flat check:checked:hover {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/check-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/check-symbolic.svg")); }
 
 menu separator, .csd menu separator,
 .menu separator, .csd .menu separator {

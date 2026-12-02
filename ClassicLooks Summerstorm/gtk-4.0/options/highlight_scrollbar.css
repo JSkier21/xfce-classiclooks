@@ -17,14 +17,14 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
 scrollbar.vertical slider, scrollbar.vertical .slider,
 scrollbar.vertical button, scrollbar.vertical .button {
   color: @scrollbar_fg_color;
-  background-image: -gtk-gradient (linear, left top, right top, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3));
+  background-image: linear-gradient(to right, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%);
   border-color: @scrollbar_controls_border_normal;
   box-shadow: -1px 0 @scrollbar_controls_border_normal, 1px 0 @scrollbar_controls_border_normal; }
 
 scrollbar.horizontal slider, scrollbar.horizontal .slider,
 scrollbar.horizontal button, scrollbar.horizontal .button {
   color: @scrollbar_fg_color;
-  background-image: -gtk-gradient (linear, left top, left bottom, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3));
+  background-image: linear-gradient(to bottom, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%);
   border-color: @scrollbar_controls_border_normal;
   box-shadow: 0 -1px @scrollbar_controls_border_normal, 0 1px @scrollbar_controls_border_normal; }
 

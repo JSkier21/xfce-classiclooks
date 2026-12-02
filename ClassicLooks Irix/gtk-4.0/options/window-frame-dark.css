@@ -9,7 +9,7 @@ menubar, .menubar {
   border-bottom: solid 1px @dark_bg_color;
   background-color: @dark_bg_color;
   color: @dark_fg_color;
-  -GtkWidget-window-dragging: false; }
+}
 
 #xfwm {
   color: shade(@dark_fg_color, 0.9); /* active_text_color_2: active buttons' drawings */

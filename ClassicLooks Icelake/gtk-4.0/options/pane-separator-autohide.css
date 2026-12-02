@@ -5,7 +5,7 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
 **************************************************************************************/
 
 paned > separator:hover, paned > separator.wide:hover {
-  transition: box-shadow min-width margin background 0s;
+  transition: box-shadow 0s, min-width 0s, margin 0s, background 0s;
   transition-delay: 0.3s;
   min-width: 16px;
   min-height: 16px;
@@ -15,14 +15,14 @@ paned > separator:hover, paned > separator.wide:hover {
   paned > separator:selected {
     background-image: image(@selected_bg_color); }
 paned.horizontal > separator:hover, paned.horizontal > separator.wide:hover {
-  transition: box-shadow min-width margin background 0s;
+  transition: box-shadow 0s, min-width 0s, margin 0s, background 0s;
   transition-delay: 0.3s;
   box-shadow: none;
   margin-left: -4px;
   margin-right: -4px;
   background: url("../assets/extras/separator-bg-lighter.png") center center repeat-y, /*url("../assets/extras/separator-vert-bg-top.png") center top no-repeat, url("../assets/extras/separator-vert-bg-bottom.png") center bottom no-repeat,*/ url("../assets/extras/separator-handle-vert.png") center center no-repeat, url("../assets/extras/separator-vert-lighter.png") center center repeat-y, url("../assets/extras/separator-line-horiz-lighter.png") center top no-repeat, url("../assets/extras/separator-line-horiz-lighter.png") center bottom no-repeat; }
 paned.vertical > separator:hover, paned.vertical > separator.wide:hover {
-  transition: box-shadow min-width margin background 0s;
+  transition: box-shadow 0s, min-width 0s, margin 0s, background 0s;
   transition-delay: 0.3s;
   box-shadow: none;
   margin-top: -4px;

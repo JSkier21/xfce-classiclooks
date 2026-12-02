@@ -7,7 +7,7 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
 menu menuitem > arrow,
 .menu menuitem > arrow,
 .context-menu menuitem > arrow {
-/*-GtkArrow-arrow-scaling: 0.83; */
+/**/
   color: mix(shade(@fg_color, 1.55), @menu_bg_color, 0.2); }
   menu menuitem:hover > arrow,
   .menu menuitem:hover > arrow,
@@ -21,28 +21,28 @@ menu menuitem > arrow,
 menu menuitem arrow:dir(ltr),
 .menu menuitem arrow:dir(ltr),
 .context-menu menuitem arrow:dir(ltr) {
-      -gtk-icon-source: image(-gtk-recolor(url("../assets/override/menu-arrow-large-right-symbolic.svg"))); }
+      -gtk-icon-source: -gtk-recolor(url("../assets/override/menu-arrow-large-right-symbolic.svg")); }
   menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr),
   .menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr),
   .context-menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr) {
-    -gtk-icon-source: image(-gtk-recolor(url("../assets/override/menu-arrow-large-right-symbolic.png"))); }
+    -gtk-icon-source: -gtk-recolor(url("../assets/override/menu-arrow-large-right-symbolic.png")); }
 menu menuitem arrow:dir(rtl),
 .menu menuitem arrow:dir(rtl),
 .context-menu menuitem arrow:dir(rtl) {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/menu-arrow-large-left-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/menu-arrow-large-left-symbolic.svg")); }
   menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl),
   .menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl),
   .context-menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl) {
-    -gtk-icon-source: image(-gtk-recolor(url("../assets/override/menu-arrow-large-left-symbolic.png"))); }
+    -gtk-icon-source: -gtk-recolor(url("../assets/override/menu-arrow-large-left-symbolic.png")); }
 
 menu > arrow.top,
 .menu > arrow.top,
 .context-menu > arrow.top {
-  background-image: image(-gtk-recolor(url("../assets/override/menu-arrow-large-up-symbolic.svg"))); }
+  background-image: -gtk-recolor(url("../assets/override/menu-arrow-large-up-symbolic.svg")); }
 menu > arrow.bottom,
 .menu > arrow.bottom,
 .context-menu > arrow.bottom {
-  background-image: image(-gtk-recolor(url("../assets/override/menu-arrow-large-down-symbolic.svg"))); }
+  background-image: -gtk-recolor(url("../assets/override/menu-arrow-large-down-symbolic.svg")); }
 
 combobox > box > button.combo arrow {
   background-image: -gtk-scaled(url("../assets/override/combobox-symbolic-large.png")); }
@@ -53,13 +53,13 @@ scrollbar button {
   min-width: 16px;
   min-height: 16px; }
 scrollbar.vertical button.down, scrollbar.vertical .button.down {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/scrollbar-arrow-down-large-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/scrollbar-arrow-down-large-symbolic.svg")); }
 scrollbar.vertical button.up, scrollbar.vertical .button.up {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/scrollbar-arrow-up-large-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/scrollbar-arrow-up-large-symbolic.svg")); }
 scrollbar.horizontal button.down, scrollbar.horizontal .button.down {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/scrollbar-arrow-right-large-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/scrollbar-arrow-right-large-symbolic.svg")); }
 scrollbar.horizontal button.up, scrollbar.horizontal .button.up {
-  -gtk-icon-source: image(-gtk-recolor(url("../assets/override/scrollbar-arrow-left-large-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("../assets/override/scrollbar-arrow-left-large-symbolic.svg")); }
 
 scrollbar.vertical button, scrollbar.vertical .button {
   min-height: 16px;
@@ -96,29 +96,29 @@ radio {
   min-height: 20px;
   min-width: 20px; }
 check {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-unchecked-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-unchecked-active-large.png"); }
 check:checked {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-checked-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-checked-active-large.png"); }
 check:indeterminate {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-indeterminate-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-indeterminate-active-large.png"); }
 check:checked:disabled {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-checked-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-checked-disabled-large.png"); }
 check:not(checked):disabled {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-unchecked-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-unchecked-disabled-large.png"); }
 check:indeterminate:disabled {
-  -gtk-icon-source: image(url("../assets/extras/checkbox-indeterminate-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/checkbox-indeterminate-disabled-large.png"); }
 radio {
-  -gtk-icon-source: image(url("../assets/extras/radio-unchecked-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-unchecked-active-large.png"); }
 radio:checked {
-  -gtk-icon-source: image(url("../assets/extras/radio-checked-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-checked-active-large.png"); }
 radio:indeterminate {
-  -gtk-icon-source: image(url("../assets/extras/radio-indeterminate-active-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-indeterminate-active-large.png"); }
 radio:checked:disabled {
-  -gtk-icon-source: image(url("../assets/extras/radio-checked-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-checked-disabled-large.png"); }
 radio:not(checked):disabled {
-  -gtk-icon-source: image(url("../assets/extras/radio-unchecked-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-unchecked-disabled-large.png"); }
 radio:indeterminate:disabled {
-  -gtk-icon-source: image(url("../assets/extras/radio-indeterminate-disabled-large.png")); }
+  -gtk-icon-source: url("../assets/extras/radio-indeterminate-disabled-large.png"); }
 
 .titlebar,
 headerbar {

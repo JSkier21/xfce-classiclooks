@@ -42,7 +42,7 @@ textview * {
   color: mix(@fg_color, mix(@shift_bg_color, @fg_color, 0.398), 00.10);
   background-color: mix(@bg_color, @shift_bg_color, 00.10); }
 *:disabled {
-  -gtk-icon-effect: dim; }
+  -gtk-icon-filter: opacity(0.55); }
 
 .gtkstyle-fallback {
   color: mix(@fg_color, mix(@shift_bg_color, @fg_color, 0.398), 00.10);
@@ -338,9 +338,9 @@ treeview entry.flat, treeview entry {
  ***********/
 @keyframes needs_attention {
   from {
-    background-image: -gtk-gradient(radial, center center, 0, center center, 0.01, to(@selected_bg_color), to(transparent)); }
+    background-image: radial-gradient(circle closest-side, @selected_bg_color 2%, transparent 2%); }
   to {
-    background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(@selected_bg_color), to(transparent)); }
+    background-image: radial-gradient(circle closest-side, @selected_bg_color 100%, transparent 100%); }
 }
 
 button, .inline-toolbar toolbutton > button, .inline-toolbar toolitem button,
@@ -395,7 +395,7 @@ notebook > header > tabs > arrow {
     background-image: linear-gradient(to bottom, shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.11), shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.06) 50%, shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 0.94));
     box-shadow: inset 0 1px shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.14);
     text-shadow: 0 1px mix(#f8f8f8, @shift_bg_color, 00.10);
-    -gtk-icon-effect: none; }
+    -gtk-icon-filter: none; }
     button.flat:hover {
       background-image: linear-gradient(to bottom, shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.09), shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.03) 50%, shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 0.92));
       box-shadow: inset 0 1px shade(mix(mix(@bg_color, @shift_bg_color, 00.10), @bg_color, 0.15), 1.11); }
@@ -405,7 +405,7 @@ notebook > header > tabs > arrow {
       background-color: transparent;
       background-image: none;
       box-shadow: none;
-      -gtk-icon-effect: dim;
+      -gtk-icon-filter: opacity(0.55);
       -gtk-icon-shadow: none; }
   button:disabled,
   .inline-toolbar button:disabled,
@@ -415,7 +415,7 @@ notebook > header > tabs > arrow {
     border-right-color: mix(#bcbcbc, @shift_bg_color, 00.10);
     background-image: linear-gradient(to bottom, mix(#e8e8e8, @shift_bg_color, 00.10), mix(#d8d8d8, @shift_bg_color, 00.10));
     box-shadow: inset 0 1px mix(rgba(255, 255, 255, 0.1), @shift_bg_color, 00.10);
-    -gtk-icon-effect: dim;
+    -gtk-icon-filter: opacity(0.55);
     -gtk-icon-shadow: none; }
     button:disabled, button:disabled label,
     .inline-toolbar button:disabled, .inline-toolbar button:disabled label,
@@ -791,7 +791,6 @@ button.font /*> box > box >*/ label {
   -gtk-icon-shadow: none; }
 button.circular {
   border-radius: 9999px;
-  -gtk-outline-radius: 9999px;
   background-origin: padding-box, border-box;
   background-clip: padding-box, border-box; }
   button.circular label {
@@ -823,7 +822,7 @@ button.circular {
 .stack-switcher > button.needs-attention > image,
 stacksidebar row.needs-attention > label {
   animation: needs_attention 250ms ease-in;
-  background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#ffff66), to(transparent)), -gtk-gradient(radial, center center, 0, center center, 0.5, to(mix(rgba(255, 255, 255, 0.76923), rgba(0, 0, 0, 0.76923), 00.10)), to(transparent)); /***/
+  background-image: radial-gradient(circle closest-side, #ffff66 100%, transparent 100%), radial-gradient(circle closest-side, mix(rgba(255, 255, 255, 0.76923), rgba(0, 0, 0, 0.76923), 00.10) 100%, transparent 100%); /***/
   background-size: 7px 7px, 7px 7px;
   background-repeat: no-repeat;
   background-position: right 5px; }
@@ -1037,7 +1036,7 @@ spinbutton:not(.vertical) {
     spinbutton:not(.vertical) button:hover {
       outline-color: mix(rgba(46, 52, 54, 0.3), rgba(0, 0, 0, 0.3), 00.10);
       -gtk-icon-shadow: 0 1px mix(rgba(255, 255, 255, 0.76923), rgba(0, 0, 0, 0.76923), 00.10);
-      -gtk-icon-effect: highlight; }
+      -gtk-icon-filter: brightness(1.15); }
     spinbutton:not(.vertical) button:disabled {
       -gtk-icon-shadow: none; }
     spinbutton:not(.vertical) button:active { }
@@ -1334,7 +1333,6 @@ headerbar {
     headerbar button.titlebutton.close {
       margin-right: -5px; }
   headerbar.titlebar > :last-child { /* the group of min/max/close buttons */
-    -GtkWidget-window-dragging: false; /* no effect for some reason */
     margin-left: 8px; }
   .maximized headerbar { /* asymmetric left/right because min/max/close have padding-right to bring them closer together, see comment above */
     padding-left: 2px;
@@ -1555,7 +1553,7 @@ menubar, .menubar {
   margin: 0;
   padding: 0px 1px;
   border-bottom: 1px solid mix(#cccccc, @shift_bg_color, 00.10);
-  -GtkWidget-window-dragging: false; }
+}
   menubar > menuitem,
   .menubar > menuitem {
     min-height: 10px;
@@ -1592,28 +1590,28 @@ menu,
     menu menuitem > arrow,
     .menu menuitem > arrow,
     .context-menu menuitem > arrow {
-/*  -GtkArrow-arrow-scaling: 0.3; */
+/**/
       color: mix(shade(@fg_color, 1.55), @menu_bg_color, 0.2);
       min-height: 10px;
       min-width: 10px; }
     menu menuitem arrow:dir(ltr),
     .menu menuitem arrow:dir(ltr),
     .context-menu menuitem arrow:dir(ltr) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/menu-arrow-small-right-symbolic.svg")));
+    -gtk-icon-source: -gtk-recolor(url("assets/override/menu-arrow-small-right-symbolic.svg"));
       margin-left: 9px; }
       menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr),
       .menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr),
       .context-menu menuitem:not(:hover):not(:disabled) arrow:dir(ltr) {
-      -gtk-icon-source: image(-gtk-recolor(url("assets/override/menu-arrow-small-right-symbolic.svg"))); }
+      -gtk-icon-source: -gtk-recolor(url("assets/override/menu-arrow-small-right-symbolic.svg")); }
     menu menuitem arrow:dir(rtl),
     .menu menuitem arrow:dir(rtl),
     .context-menu menuitem arrow:dir(rtl) {
-      -gtk-icon-source: image(-gtk-recolor(url("assets/override/menu-arrow-small-left-symbolic.svg")));
+      -gtk-icon-source: -gtk-recolor(url("assets/override/menu-arrow-small-left-symbolic.svg"));
     margin-right: 9px; }
       menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl),
       .menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl),
       .context-menu menuitem:not(:hover):not(:disabled) arrow:dir(rtl) {
-        -gtk-icon-source: image(-gtk-recolor(url("assets/override/menu-arrow-small-left-symbolic.svg"))); }
+        -gtk-icon-source: -gtk-recolor(url("assets/override/menu-arrow-small-left-symbolic.svg")); }
   menu menuitem:hover,
   .menu menuitem:hover,
   .context-menu menuitem:hover {
@@ -1646,14 +1644,14 @@ menu,
     background-image: none;
     text-shadow: none;
     -gtk-icon-shadow: none;
-    -GtkArrow-arrow-scaling: 0.3; }
+}
     menu > arrow.top,
     .menu > arrow.top,
     .context-menu > arrow.top {
       border-style: none none solid none;
       min-width: 13px;
       min-height: 13px;
-      background-image: image(-gtk-recolor(url("assets/override/menu-arrow-small-up-symbolic.svg")));
+      background-image: -gtk-recolor(url("assets/override/menu-arrow-small-up-symbolic.svg"));
       box-shadow: -1px -1px shade(@menu_bg_color, 1.05), inset 0 -1px shade(@menu_bg_color, 0.95);
       background-repeat: no-repeat;
       background-position: center;}
@@ -1663,7 +1661,7 @@ menu,
       border-style: solid none none none;
       min-width: 13px;
       min-height: 13px;
-      background-image: image(-gtk-recolor(url("assets/override/menu-arrow-small-down-symbolic.svg")));
+      background-image: -gtk-recolor(url("assets/override/menu-arrow-small-down-symbolic.svg"));
       box-shadow: -1px 0 shade(@menu_bg_color, 1.05), inset 0 1px shade(@menu_bg_color, 1.05), 1px 1px shade(@menu_bg_color, 0.95);
       background-repeat: no-repeat;
       background-position: center;}
@@ -1722,13 +1720,13 @@ modelbutton.flat arrow {
   modelbutton.flat arrow:hover {
     background: none; }
   modelbutton.flat arrow.left:dir(ltr) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/extras/pan-start2-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-start2-symbolic.svg")); }
   modelbutton.flat arrow.left:dir(rtl) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/extras/pan-start2-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-start2-symbolic.svg")); }
   modelbutton.flat arrow.right:dir(ltr) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/extras/pan-end2-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-end2-symbolic.svg")); }
   modelbutton.flat arrow.right:dir(rtl) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/extras/pan-end2-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-end2-symbolic.svg")); }
 
 /************
  * Popovers *
@@ -1845,20 +1843,18 @@ scrollbar {
     transition: none; }
   scrollbar.vertical button.down, scrollbar.vertical .button.down {
     /*padding-left: 10px;*/
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-down-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-down-symbolic.svg")); }
   scrollbar.vertical button.up, scrollbar.vertical .button.up {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-up-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-up-symbolic.svg")); }
   scrollbar.horizontal button.down, scrollbar.horizontal .button.down {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-end-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-end-symbolic.svg")); }
   scrollbar.horizontal button.up, scrollbar.horizontal .button.up {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-start-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-start-symbolic.svg")); }
 
 scrollbar.vertical, scrollbar.horizontal {
-	-GtkScrollbar-has-backward-stepper: true;
-	-GtkScrollbar-has-forward-stepper: true;
-/*	-GtkRange-stepper-spacing: 0; */
-/*	-GtkRange-trough-under-steppers: 0; */
-/*	-GtkArrow-arrow-scaling: 0.3; */
+/**/
+/**/
+/**/
 	background-color: mix(#cccccc, @shift_bg_color, 00.10);
 	border-style: solid;
 	border-width: 1px 1px 1px 1px;
@@ -1886,7 +1882,7 @@ scrollbar.vertical button, scrollbar.vertical .button {
   padding: 0px;
   margin: 0px;
   border-style: none;
-  background-image: -gtk-gradient (linear, left top, right top, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3)); }
+  background-image: linear-gradient(to right, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%); }
 scrollbar.vertical button.up:not(:disabled), scrollbar.vertical .button.up:not(:disabled) {
   border-bottom: 1px solid @scrollbar_controls_border_normal; }
 scrollbar.vertical button.down:not(:disabled), scrollbar.vertical .button.down:not(:disabled) {
@@ -1897,7 +1893,7 @@ scrollbar.horizontal button, scrollbar.horizontal .button {
   padding: 0px;
   margin: 0px;
   border-style: none;
-  background-image: -gtk-gradient (linear, left top, left bottom, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3)); }
+  background-image: linear-gradient(to bottom, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%); }
 scrollbar button:disabled, scrollbar .button:disabled {
   color: mix(#a4a4a5, @shift_bg_color, 00.10); }
 scrollbar.horizontal button.up:not(:disabled), scrollbar.horizontal .button.up:not(:disabled) {
@@ -1907,23 +1903,23 @@ scrollbar.horizontal button.down:not(:disabled), scrollbar.horizontal .button.do
 scrollbar.vertical slider, scrollbar.vertical .slider {
   min-width: 12px;
   min-height: 30px;
-  background-image: -gtk-gradient (linear, left top, right top, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3));
+  background-image: linear-gradient(to right, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%);
   border-style: solid;
   border-width: 1px 0px 1px 0px;
   border-color: @scrollbar_controls_border_normal; }
 scrollbar.horizontal slider, scrollbar.horizontal .slider {
   min-width: 30px;
   min-height: 12px;
-  background-image: -gtk-gradient (linear, left top, left bottom, color-stop (0, @scrollbar_controls_normal_1), color-stop (0.5, @scrollbar_controls_normal_2), color-stop (1, @scrollbar_controls_normal_3));
+  background-image: linear-gradient(to bottom, @scrollbar_controls_normal_1 0%, @scrollbar_controls_normal_2 50%, @scrollbar_controls_normal_3 100%);
   border-style: solid;
   border-width: 0px 1px 0px 1px;
   border-color: @scrollbar_controls_border_normal; }
 scrollbar.vertical slider:hover, scrollbar.vertical .slider:hover,
 scrollbar.vertical button:hover, scrollbar.vertical .button:hover {
-  background-image: -gtk-gradient (linear, left top, right top, color-stop (0, @scrollbar_controls_hover_1), color-stop (0.5, @scrollbar_controls_hover_2), color-stop (1, @scrollbar_controls_hover_3)); }
+  background-image: linear-gradient(to right, @scrollbar_controls_hover_1 0%, @scrollbar_controls_hover_2 50%, @scrollbar_controls_hover_3 100%); }
 scrollbar.horizontal slider:hover, scrollbar.horizontal .slider:hover,
 scrollbar.horizontal button:hover, scrollbar.horizontal .button:hover {
-  background-image: -gtk-gradient (linear, left top, left bottom, color-stop (0, @scrollbar_controls_hover_1), color-stop (0.5, @scrollbar_controls_hover_2), color-stop (1, @scrollbar_controls_hover_3)); }
+  background-image: linear-gradient(to bottom, @scrollbar_controls_hover_1 0%, @scrollbar_controls_hover_2 50%, @scrollbar_controls_hover_3 100%); }
 scrollbar.vertical.fine-tune slider:hover {
   background-image: linear-gradient(to left, mix(#eeeeee, @shift_bg_color, 00.10), mix(#999999, @shift_bg_color, 00.10));
   box-shadow: inset -1px 0px mix(#f8f8f8, @shift_bg_color, 00.10), inset 1px 0px mix(#dddddd, @shift_bg_color, 00.10); }
@@ -2129,30 +2125,30 @@ radio {
       outline-color: mix(rgba(238, 238, 236, 0.3), rgba(0, 0, 0, 0.3), 00.10); }
 */
 check {
-  -gtk-icon-source: image(url("assets/extras/checkbox-unchecked-active.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-unchecked-active.png"); }
 check:checked {
-  -gtk-icon-source: image(url("assets/extras/checkbox-checked-active.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-checked-active.png"); }
 check:indeterminate {
-  -gtk-icon-source: image(url("assets/extras/checkbox-indeterminate-active.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-indeterminate-active.png"); }
 check:checked:disabled {
-  -gtk-icon-source: image(url("assets/extras/checkbox-checked-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-checked-disabled.png"); }
 check:not(checked):disabled {
-  -gtk-icon-source: image(url("assets/extras/checkbox-unchecked-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-unchecked-disabled.png"); }
 check:indeterminate:disabled {
-  -gtk-icon-source: image(url("assets/extras/checkbox-indeterminate-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/checkbox-indeterminate-disabled.png"); }
 
 radio {
-  -gtk-icon-source: image(url("assets/extras/radio-unchecked-active.png")); }
+  -gtk-icon-source: url("assets/extras/radio-unchecked-active.png"); }
 radio:checked {
-  -gtk-icon-source: image(url("assets/extras/radio-checked-active.png")); }
+  -gtk-icon-source: url("assets/extras/radio-checked-active.png"); }
 radio:indeterminate {
-  -gtk-icon-source: image(url("assets/extras/radio-indeterminate-active.png")); }
+  -gtk-icon-source: url("assets/extras/radio-indeterminate-active.png"); }
 radio:checked:disabled {
-  -gtk-icon-source: image(url("assets/extras/radio-checked-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/radio-checked-disabled.png"); }
 radio:not(checked):disabled {
-  -gtk-icon-source: image(url("assets/extras/radio-unchecked-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/radio-unchecked-disabled.png"); }
 radio:indeterminate:disabled {
-  -gtk-icon-source: image(url("assets/extras/radio-indeterminate-disabled.png")); }
+  -gtk-icon-source: url("assets/extras/radio-indeterminate-disabled.png"); }
 
 menu menuitem check, menu menuitem radio,
 modelbutton.flat check, modelbutton.flat radio,
@@ -2173,7 +2169,7 @@ modelbutton.flat check, modelbutton.flat radio,
 menu menuitem check:checked,
 modelbutton.flat check:checked,
 .menuitem.button.flat check:checked {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/check-symbolic.png"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/check-symbolic.png")); }
 menu menuitem check:disabled,
 modelbutton.flat check:disabled,
 .menuitem.button.flat check:disabled {
@@ -2182,30 +2178,30 @@ menu menuitem check:checked:hover,
 modelbutton.flat check:checked:hover,
 .menuitem.button.flat check:checked:hover {
     color: shade(@selected_focused_fg_color, 0.95);
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/check-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/check-symbolic.svg")); }
 menu menuitem check:checked:disabled,
 modelbutton.flat check:checked:disabled,
 .menuitem.button.flat check:checked:disabled {
     color: #999999;
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/check-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/check-symbolic.svg")); }
 menu menuitem check:indeterminate,
 modelbutton.flat check:indeterminate,
 .menuitem.button.flat check:checked:indeterminate {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 menu menuitem check:indeterminate:hover,
 modelbutton.flat check:indeterminate:hover,
 .menuitem.button.flat check:indeterminate:hover {
     color: shade(@selected_focused_fg_color, 0.95);
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 menu menuitem check:indeterminate:disabled,
 modelbutton.flat check:indeterminate:disabled,
 .menuitem.button.flat check:indeterminate:disabled {
     color: #999999;
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 menu menuitem radio:checked,
 modelbutton.flat radio:checked,
 .menuitem.button.flat radio:checked {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/bullet-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/bullet-symbolic.svg")); }
 menu menuitem radio:disabled,
 modelbutton.flat radio:disabled,
 .menuitem.button.flat radio:disabled {
@@ -2214,26 +2210,26 @@ menu menuitem radio:checked:hover,
 modelbutton.flat radio:checked:hover,
 .menuitem.button.flat radio:checked:hover {
     color: shade(@selected_focused_fg_color, 0.95);
-    -gtk-icon-source: image(-gtk-recolor(url("assets/bullet-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/bullet-symbolic.svg")); }
 menu menuitem radio:checked:disabled,
 modelbutton.flat radio:checked:disabled,
 .menuitem.button.flat radio:checked:disabled {
     color: #999999;
-    -gtk-icon-source: image(-gtk-recolor(url("assets/bullet-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/bullet-symbolic.svg")); }
 menu menuitem radio:indeterminate,
 modelbutton.flat radio:indeterminate,
 .menuitem.button.flat radio:checked:indeterminate {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 menu menuitem radio:indeterminate:hover,
 modelbutton.flat radio:indeterminate:hover,
 .menuitem.button.flat radio:indeterminate:hover {
     color: shade(@selected_focused_fg_color, 0.95);
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 menu menuitem radio:indeterminate:disabled,
 modelbutton.flat radio:indeterminate:disabled,
 .menuitem.button.flat radio:indeterminate:disabled {
     color: #999999;
-    -gtk-icon-source: image(-gtk-recolor(url("assets/dash-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/dash-symbolic.svg")); }
 
 .view check:disabled,
 .view radio:disabled,
@@ -2313,7 +2309,7 @@ scale {
       background-image: linear-gradient(to top, mix(#ffffff, @shift_bg_color, 00.10), mix(#aaaaaa, @shift_bg_color, 00.10)); }
   scale trough {
     outline-offset: 8px;
-    -gtk-outline-radius: 3px; }
+}
   scale fill {
     background-color: mix(#b6b6b3, @shift_bg_color, 00.10); }
   scale fill:disabled {
@@ -2511,7 +2507,7 @@ levelbar block {
       border-color: mix(#8f4700, mix(@bg_color, @shift_bg_color, 00.10), 0.3);
       background-color: mix(#f57900, mix(@bg_color, @shift_bg_color, 00.10), 0.3); }
   levelbar block.high, levelbar block:not(.empty) {
-    border-color: shade(@selected_bg_color, 0.8);;
+    border-color: shade(@selected_bg_color, 0.8);
     background-color: @selected_bg_color; }
     levelbar:disabled block.high, levelbar:disabled block:not(.empty) {
       background-color: mix(@selected_bg_color, mix(@bg_color, @shift_bg_color, 00.10), 0.3);
@@ -2614,13 +2610,13 @@ list:disabled {
 expander arrow {
   min-width: 16px;
   min-height: 16px;
-  -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-end-symbolic.svg"))); }
+  -gtk-icon-source: -gtk-recolor(url("assets/override/pan-end-symbolic.svg")); }
   expander arrow:dir(rtl) {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-end-symbolic-rtl.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-end-symbolic-rtl.svg")); }
   expander arrow:hover {
     color: mix(@fg_color, mix(@shift_bg_color, @fg_color, 0.398), 00.10); }
   expander arrow:checked {
-    -gtk-icon-source: image(-gtk-recolor(url("assets/override/pan-down-symbolic.svg"))); }
+    -gtk-icon-source: -gtk-recolor(url("assets/override/pan-down-symbolic.svg")); }
 
 /************
  * Calendar *
@@ -2746,7 +2742,7 @@ placessidebar row {
     margin-bottom: 3px;
     padding: 0;
     border-radius: 100%;
-    -gtk-outline-radius: 100%; }
+}
     button.sidebar-button:not(:hover):not(:active) > image {
       opacity: 0.7; }
   placessidebar row:selected:active {
@@ -3067,7 +3063,7 @@ colorchooser .popover.osd {
 .content-view {
   background-color: mix(#d7d7d5, @shift_bg_color, 00.10); }
   .content-view:hover {
-    -gtk-icon-effect: highlight; }
+    -gtk-icon-filter: brightness(1.15); }
 
 .osd .scale-popup button.flat {
   border-style: none;

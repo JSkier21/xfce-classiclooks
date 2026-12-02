@@ -16,6 +16,7 @@
 
 /* Widgets, do _not_ edit */
 @import url("widgets.css");
+@import url("gtk4-widgets.css");
 
 /* Appearance */
 @import "options/keyboard-navigation-off.css";

@@ -49,7 +49,7 @@ notebook > header > tabs > tab {
     background-image: linear-gradient(to bottom, shade(mix(mix(@bg_color, @shift_bg_color, 00.20), @bg_color, 0.15), 1.11), shade(mix(mix(@bg_color, @shift_bg_color, 00.20), @bg_color, 0.15), 1.06) 50%, shade(mix(mix(@bg_color, @shift_bg_color, 00.20), @bg_color, 0.15), 0.94));
     box-shadow: inset 0 1px shade(mix(mix(@bg_color, @shift_bg_color, 00.20), @bg_color, 0.15), 1.14);
     text-shadow: 0 1px mix(#f8f8f8, @shift_bg_color, 00.20);
-    -gtk-icon-effect: none; }
+    -gtk-icon-filter: none; }
   notebook > header > tabs > tab:disabled {
     border-color: mix(#c6c6c3, @shift_bg_color, 00.20);
     border-bottom-color: mix(#bcbcbc, @shift_bg_color, 00.20);

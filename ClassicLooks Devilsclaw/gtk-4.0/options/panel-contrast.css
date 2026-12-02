@@ -41,7 +41,7 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
     text-shadow: none;
     margin: 1px;
     background-image: linear-gradient(to bottom, mix(#ffffff, mix(@shift_bg_color, #ffffff, 0.399), 00.10), mix(#f0f0f0, mix(@shift_bg_color, #f0f0f0, 0.399), 00.10) 50%, mix(#e0e0e0, mix(@shift_bg_color, #e0e0e0, 0.399), 00.10));
-    -gtk-icon-effect: highlight; }
+    -gtk-icon-filter: brightness(1.15); }
   .xfce4-panel.background button:checked, .xfce4-panel.background button:active {
     color: @selected_focused_fg_color;
     border-color: mix(#707070, @shift_bg_color, 00.10);
@@ -57,5 +57,5 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
     box-shadow: none; }
 
 .xfce4-panel.background menu {
-  -gtk-icon-effect: none;
+  -gtk-icon-filter: none;
   text-shadow: none; }

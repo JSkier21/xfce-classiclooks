@@ -208,7 +208,7 @@ notebook > header > tabs > arrow {
   min-height: 16px;
   min-width: 16px;
   border-radius: 0;
-  margin: 0 }
+  margin: 0; }
   notebook > header > tabs > arrow:hover:not(:active) {
     background-clip: padding-box;
 	 background-image: none;

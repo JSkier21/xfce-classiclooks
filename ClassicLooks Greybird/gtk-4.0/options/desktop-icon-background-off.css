@@ -5,9 +5,6 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
 **************************************************************************************/
 
 XfdesktopIconView.view {
-  -XfdesktopIconView-ellipsize-icon-labels: 1;
-  -XfdesktopIconView-cell-padding: 1;
-  -XfdesktopIconView-cell-spacing: 0;
   color: mix(@selected_bg_color, rgba(255, 255, 255, 0), 0.6);
 /*color: rgba(255, 255, 255, 0);*/ }
 

@@ -27,7 +27,7 @@ button.default:not(:disabled) {
     background-image: linear-gradient(to bottom, mix(mix(#ffffff, @shift_bg_color, 00.30), #ffffff, 0.45), mix(mix(@bg_color, @shift_bg_color, 00.30), #ffffff, 0.45) 50%, mix(mix(#c0c0c0, @shift_bg_color, 00.30), #ffffff, 0.45));
     color: shade(mix(@fg_color, mix(@shift_bg_color, @fg_color, 0.398), 00.30), 0.9);
     -gtk-icon-shadow: none;
-/*  -gtk-icon-effect: dim;*/
+/*  -gtk-icon-filter: opacity(0.55);*/
     -gtk-icon-transform: translate(1px, 1px); /* doesn't seem to work */
     text-shadow: 0 1px #e8e8e8;
     box-shadow: inset 0px 1px 2px rgba(30, 30, 30, 0.15), 1px 1px rgba(255, 255, 255, 0.3); }

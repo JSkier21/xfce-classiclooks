@@ -14,20 +14,20 @@ scrollbar.vertical button:hover, scrollbar.vertical .button:hover {
   color: @scrollbar_fg_color;
   border-color: @scrollbar_controls_border_hover;
   box-shadow: -1px 0 @scrollbar_controls_border_hover, 1px 0 @scrollbar_controls_border_hover;
-  background-image: -gtk-gradient (linear, left top, right top, color-stop (0, @scrollbar_controls_hover_1), color-stop (0.5, @scrollbar_controls_hover_2), color-stop (1, @scrollbar_controls_hover_3)); }
+  background-image: linear-gradient(to right, @scrollbar_controls_hover_1 0%, @scrollbar_controls_hover_2 50%, @scrollbar_controls_hover_3 100%); }
   scrollbar.vertical.fine-tune slider:hover, scrollbar.vertical.fine-tune .slider:hover {
     box-shadow: -1px 0 @scrollbar_controls_border_hover, 1px 0 @scrollbar_controls_border_hover;
-	 background-image: -gtk-gradient (linear, right top, left top, color-stop (0, shade(@scrollbar_bg_color, 1.35)), color-stop (0.5, shade(@scrollbar_bg_color, 1.12)), color-stop (1, shade(@scrollbar_bg_color, 0.95))); }
+	 background-image: linear-gradient(to left, shade(@scrollbar_bg_color, 1.35) 0%, shade(@scrollbar_bg_color, 1.12) 50%, shade(@scrollbar_bg_color, 0.95) 100%); }
 
 scrollbar.horizontal slider:hover, scrollbar.horizontal .slider:hover,
 scrollbar.horizontal button:hover, scrollbar.horizontal .button:hover {
   color: @scrollbar_fg_color;
   border-color: @scrollbar_controls_border_hover;
   box-shadow: 0 -1px @scrollbar_controls_border_hover, 0 1px @scrollbar_controls_border_hover;
-  background-image: -gtk-gradient (linear, left top, left bottom, color-stop (0, @scrollbar_controls_hover_1), color-stop (0.5, @scrollbar_controls_hover_2), color-stop (1, @scrollbar_controls_hover_3)); }
+  background-image: linear-gradient(to bottom, @scrollbar_controls_hover_1 0%, @scrollbar_controls_hover_2 50%, @scrollbar_controls_hover_3 100%); }
   scrollbar.horizontal.fine-tune slider:hover, scrollbar.horizontal.fine-tune .slider:hover {
     box-shadow: 0 -1px @scrollbar_controls_border_hover, 0 1px @scrollbar_controls_border_hover;
-    background-image: -gtk-gradient (linear, left bottom, left top, color-stop (0, shade(@scrollbar_bg_color, 1.35)), color-stop (0.5, shade(@scrollbar_bg_color, 1.12)), color-stop (1, shade(@scrollbar_bg_color, 0.95))); }
+    background-image: linear-gradient(to top, shade(@scrollbar_bg_color, 1.35) 0%, shade(@scrollbar_bg_color, 1.12) 50%, shade(@scrollbar_bg_color, 0.95) 100%); }
 
 scrollbar.vertical button.up:hover, scrollbar.vertical .button.up:hover {
   box-shadow: -1px 0 @scrollbar_controls_border_hover, 1px 0 @scrollbar_controls_border_hover, -1px -1px @scrollbar_controls_border_hover, 1px -1px @scrollbar_controls_border_hover; }

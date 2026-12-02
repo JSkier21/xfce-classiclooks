@@ -48,7 +48,7 @@ This file is distributed under the GNU General Public License version 2 (a.k.a. 
     box-shadow: none; }
 
 .xfce4-panel.background menu {
-  -gtk-icon-effect: none;
+  -gtk-icon-filter: none;
   text-shadow: none; }
 
 .xfce4-panel.background .tasklist button {

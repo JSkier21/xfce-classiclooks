@@ -1,0 +1,209 @@
+/**************************************************************************************
+This file is distributed under the GNU General Public License version 2 (a.k.a. GPL-v2)
+(c) 2026 Jeremy MountainJohnson - jskier@gmail.com (fork maintainer)
+**************************************************************************************/
+
+/* GTK4-only widget nodes.
+   widgets.css is shared with the GTK3 theme and styles GTK3 node names
+   (menuitem, button.titlebutton, ...). GTK4 renamed or restructured those
+   widgets; the rules below map the ClassicLooks look onto the GTK4 nodes.
+   Imported by tweaks.css / gtk-dark.css right after widgets.css, so the
+   options/*.css files can still override anything here. */
+
+/***********
+ * Menubar *
+ ***********/
+menubar > item {
+  min-height: 10px;
+  padding: 3px 8px;
+  color: inherit; }
+  menubar > item:hover,
+  menubar > item:selected {
+    background-color: @selected_bg_color;
+    color: @selected_focused_fg_color; }
+  menubar > item:disabled {
+    color: mix(#767978, @shift_bg_color, 00.10); }
+
+/*****************************
+ * Popovers and popover menus *
+ *****************************/
+/* GTK4 draws the popover frame on the contents node, not on popover itself */
+popover.background {
+  background-color: transparent;
+  border: none;
+  box-shadow: none; }
+
+popover > contents {
+  padding: 4px;
+  border-radius: 6px;
+  color: @fg_color;
+  background-color: @menu_bg_color;
+  border: 1px solid shade(@menu_bg_color, 0.8);
+  box-shadow: 0px 2px 6px 1px rgba(100, 100, 100, 0.35), 0px 2px 10px -2px rgba(100, 100, 100, 0.2); }
+
+popover > arrow {
+  background-color: @menu_bg_color;
+  border: 1px solid shade(@menu_bg_color, 0.8); }
+
+/* Classic square menus, like GTK3 menu/menuitem */
+popover.menu > contents {
+  padding: 2px;
+  border-radius: 0;
+  box-shadow: inset 0px 0px 1px 1px shade(@menu_bg_color, 0.8), 0px 2px 6px rgba(0, 0, 0, 0.3); }
+  popover.menu > arrow {
+    border-radius: 0; }
+
+popover.menu modelbutton {
+  min-height: 20px;
+  min-width: 40px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: @fg_color;
+  background-color: transparent;
+  text-shadow: none; }
+  popover.menu modelbutton:hover,
+  popover.menu modelbutton:selected,
+  popover.menu modelbutton:focus-visible {
+    color: @selected_focused_fg_color;
+    border-color: @selected_bg_color;
+    background-color: @selected_bg_color; }
+  popover.menu modelbutton:disabled,
+  popover.menu modelbutton:disabled label {
+    color: mix(#767978, @shift_bg_color, 00.10); }
+  popover.menu modelbutton accelerator {
+    margin-left: 16px;
+    color: alpha(currentColor, 0.55); }
+  popover.menu modelbutton > check,
+  popover.menu modelbutton > radio {
+    min-height: 16px;
+    min-width: 16px;
+    margin: 0 6px 0 0; }
+  popover.menu modelbutton > arrow {
+    min-height: 13px;
+    min-width: 13px;
+    background: none; }
+    popover.menu modelbutton > arrow.right {
+      -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-end2-symbolic.svg")); }
+    popover.menu modelbutton > arrow.left {
+      -gtk-icon-source: -gtk-recolor(url("assets/extras/pan-start2-symbolic.svg")); }
+
+popover.menu separator {
+  margin: 3px 0;
+  background-color: shade(@menu_bg_color, 0.85); }
+
+/* Submenu title row ("< Back") */
+popover.menu box.inline-buttons button,
+popover.menu .title {
+  font-weight: bold; }
+
+/*********************************************
+ * Window controls (GTK4 replaced titlebutton) *
+ *********************************************/
+windowcontrols {
+  border-spacing: 2px; }
+  windowcontrols > button {
+    min-height: 20px;
+    min-width: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat; }
+    /* the theme draws complete button images, hide the symbolic icon */
+    windowcontrols > button > image {
+      opacity: 0; }
+
+  windowcontrols > button.close {
+    background-image: -gtk-scaled(url("assets/extras/csd-close-active.png")); }
+  windowcontrols > button.close:hover {
+    background-image: -gtk-scaled(url("assets/extras/csd-close-prelight.png")); }
+  windowcontrols > button.close:active {
+    background-image: -gtk-scaled(url("assets/extras/csd-close-pressed.png")); }
+  windowcontrols > button.close:backdrop {
+    background-image: -gtk-scaled(url("assets/extras/csd-close-inactive.png")); }
+
+  windowcontrols > button.minimize {
+    background-image: -gtk-scaled(url("assets/extras/csd-hide-active.png")); }
+  windowcontrols > button.minimize:hover {
+    background-image: -gtk-scaled(url("assets/extras/csd-hide-prelight.png")); }
+  windowcontrols > button.minimize:active {
+    background-image: -gtk-scaled(url("assets/extras/csd-hide-pressed.png")); }
+  windowcontrols > button.minimize:backdrop {
+    background-image: -gtk-scaled(url("assets/extras/csd-hide-inactive.png")); }
+
+  windowcontrols > button.maximize {
+    background-image: -gtk-scaled(url("assets/extras/csd-maximize-active.png")); }
+  windowcontrols > button.maximize:hover {
+    background-image: -gtk-scaled(url("assets/extras/csd-maximize-prelight.png")); }
+  windowcontrols > button.maximize:active {
+    background-image: -gtk-scaled(url("assets/extras/csd-maximize-pressed.png")); }
+  windowcontrols > button.maximize:backdrop {
+    background-image: -gtk-scaled(url("assets/extras/csd-maximize-inactive.png")); }
+
+/*************************
+ * Entries / spinbuttons *
+ *************************/
+/* GTK4 puts the editable text in a child node; keep it transparent so the
+   entry box styling from widgets.css shows through */
+entry > text,
+spinbutton > text {
+  background: none;
+  border: none;
+  box-shadow: none; }
+  entry > text > selection,
+  spinbutton > text > selection,
+  textview > text > selection,
+  label > selection {
+    color: @selected_focused_fg_color;
+    background-color: @selected_bg_color; }
+  entry > text > placeholder {
+    color: alpha(currentColor, 0.5); }
+
+/************
+ * Dropdown *
+ ************/
+dropdown > button > box > arrow,
+dropdown > button arrow,
+menubutton > button > box > arrow {
+  min-height: 16px;
+  min-width: 16px;
+  -gtk-icon-source: -gtk-recolor(url("assets/override/pan-down-symbolic.svg")); }
+
+/***********************
+ * Check / radio nodes *
+ ***********************/
+checkbutton {
+  border-spacing: 4px;
+  padding: 1px 2px; }
+  checkbutton > check,
+  checkbutton > radio {
+    min-height: 16px;
+    min-width: 16px;
+    margin: 0; }
+
+/************************
+ * Lists (GtkListView…) *
+ ************************/
+listview, columnview, gridview {
+  color: @text_color;
+  background-color: @canvas_bg_color; }
+  listview > row:selected,
+  columnview > listview > row:selected,
+  gridview > child:selected {
+    color: @selected_focused_fg_color;
+    background-color: @selected_bg_color; }
+  columnview > header > button {
+    padding: 2px 6px;
+    border-radius: 0; }
+
+/*************
+ * Searchbar *
+ *************/
+searchbar > revealer > box {
+  padding: 4px;
+  border-bottom: 1px solid @borders;
+  background-color: mix(@bg_color, @shift_bg_color, 00.10); }
