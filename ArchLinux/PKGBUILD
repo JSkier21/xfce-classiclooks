@@ -1,7 +1,8 @@
 # Maintainer: Jeremy MountainJohnson <jskier@gmail.com>
 # Contributor: Virgil Mager <vvmager@gmail.com> (original author)
 
-pkgname=classiclooks-theme
+pkgname=xfce-classiclooks
+epoch=1
 pkgver=1.0.3
 pkgrel=1
 pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 45-49, and XFCE4 dark panel classic theme"
@@ -14,10 +15,12 @@ optdepends=(
     'qt6ct: Qt6 theming (set QT_QPA_PLATFORMTHEME=qt6ct)'
     'gnome-shell: GNOME Shell theming (requires User Themes extension)'
     'gnome-shell-extension-user-themes: apply GNOME Shell theme without root'
+    'lib32-gtk-engine-murrine: theming for 32-bit GTK2 applications'
     'nemo: recommended file manager'
     'noto-fonts: recommended fonts'
     'elementary-xfce-icons: recommended icon set'
 )
+install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('5660e196d643ba33e75756007a96ca53f480bd87e948015f953649aefc533d7d')
 
@@ -27,38 +30,16 @@ package() {
     # Install all ClassicLooks theme directories to /usr/share/themes
     install -d "$pkgdir/usr/share/themes"
     for dir in ClassicLooks*/; do
-        dir="${dir%/}"
-        # Skip the ArchLinux packaging directory
-        [[ "$dir" == "ArchLinux" ]] && continue
-        cp -r "$dir" "$pkgdir/usr/share/themes/"
+        cp -r "${dir%/}" "$pkgdir/usr/share/themes/"
     done
 
-    # Install Qt6 QSS stylesheet system-wide for qt6ct
+    # Qt6 QSS stylesheet for qt6ct
     install -Dm644 "ClassicLooks/TOOLS/QT/classiclooks-qt6.qss" \
         "$pkgdir/usr/share/qt6ct/qss/classiclooks-qt6.qss"
 
-    # Install Qt5 font fix for fontconfig
+    # Qt5 font fix for fontconfig (opt-in, see post_install message)
     install -Dm644 "ClassicLooks/TOOLS/SETUP/lib/90-classiclooks_qt5fontfix.conf" \
         "$pkgdir/usr/share/fontconfig/conf.avail/90-classiclooks_qt5fontfix.conf"
-}
 
-post_install() {
-    echo ""
-    echo "ClassicLooks theme installed to /usr/share/themes/"
-    echo ""
-    echo "To apply the theme:"
-    echo "  XFCE:  Settings -> Appearance -> Themes -> select a ClassicLooks variant"
-    echo "  GNOME: Install 'gnome-shell-extension-user-themes', then use GNOME Tweaks"
-    echo ""
-    echo "For Qt4/5 theming, add to your shell profile:"
-    echo "  export QT_QPA_PLATFORMTHEME=gtk2"
-    echo ""
-    echo "For Qt6 theming:"
-    echo "  1. Run: qt6ct"
-    echo "  2. Set Style to 'Fusion' and add classiclooks-qt6.qss as a stylesheet"
-    echo "  3. Add to your shell profile: export QT_QPA_PLATFORMTHEME=qt6ct"
-    echo ""
-    echo "To enable the Qt5 font fix:"
-    echo "  ln -s /usr/share/fontconfig/conf.avail/90-classiclooks_qt5fontfix.conf \\"
-    echo "        /etc/fonts/conf.d/"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

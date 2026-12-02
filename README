@@ -23,7 +23,7 @@ INSTALL/UNINSTALL
 =================
 The 'ClassicLooks' theme requires several dependencies to be installed, and it includes fixes for Qt applications running on XFCE which use Gtk styling. For a proper installation/uninstallation please FOLLOW ALL THE INSTALL/UNINSTALL STEPS described in file 'ClassicLooks/TOOLS/SETUP/INSTALL' in this archive, sections 'INSTALLATION' and 'UNINSTALL'.
 
-Arch Linux users may instead install via the provided PKGBUILD if so inclined.
+Arch Linux users can install the AUR package (https://aur.archlinux.org/packages/xfce-classiclooks), or build from the PKGBUILD in the ArchLinux folder.
 
 IMPORTANT
 ~~~~~~~~~
