@@ -22,7 +22,7 @@ optdepends=(
 )
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5660e196d643ba33e75756007a96ca53f480bd87e948015f953649aefc533d7d')
+sha256sums=('de50e0217e07b359293843b5a733ca3cfdb6525dd15076ce1d3ccf1cac1bf65a')
 
 package() {
     cd "$srcdir/xfce-classiclooks-$pkgver"
