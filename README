@@ -1,7 +1,7 @@
 Everything below was quickly put together, and primariy based upon the work of Virgil Mager, and their xfce-classiclooks theme set. 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~ This file last changed in version 1.0.4 ~
+~ This file last changed in version 1.0.5 ~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ABOUT
@@ -24,6 +24,19 @@ INSTALL/UNINSTALL
 The 'ClassicLooks' theme requires several dependencies to be installed, and it includes fixes for Qt applications running on XFCE which use Gtk styling. For a proper installation/uninstallation please FOLLOW ALL THE INSTALL/UNINSTALL STEPS described in file 'ClassicLooks/TOOLS/SETUP/INSTALL' in this archive, sections 'INSTALLATION' and 'UNINSTALL'.
 
 Arch Linux users can install the AUR package (https://aur.archlinux.org/packages/xfce-classiclooks), or build from the PKGBUILD in the ArchLinux folder.
+
+GNOME / LIBADWAITA APPS
+=======================
+Apps built with libadwaita (GNOME Files, Settings, Tweaks, Calendar, ...) ignore
+the GTK theme. To give them ClassicLooks colours and ClassicLooks menus, add one
+line to ~/.config/gtk-4.0/gtk.css (create the file if needed), naming the theme
+you use (spaces in the path written as %20):
+
+  @import url("file:///usr/share/themes/ClassicLooks%20Solaris/gtk-4.0/libadwaita.css");
+
+Restart the apps afterwards (e.g. 'nautilus -q'). Delete the line to go back to
+stock libadwaita. The file follows GNOME's Light/Dark style setting.
+
 
 IMPORTANT
 ~~~~~~~~~

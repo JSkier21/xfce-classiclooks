@@ -1,0 +1,104 @@
+/**************************************************************************************
+This file is distributed under the GNU General Public License version 2 (a.k.a. GPL-v2)
+(c) 2026 Jeremy MountainJohnson - jskier@gmail.com (fork maintainer)
+**************************************************************************************/
+
+/* ClassicLooks menus and popovers for libadwaita apps (Files, Settings, ...).
+   libadwaita ignores the GTK theme; this file is pulled in through the user's
+   ~/.config/gtk-4.0/gtk.css (see libadwaita.css), which GTK loads at USER
+   priority, above libadwaita's own stylesheet. Every property libadwaita sets
+   on these nodes is therefore reset explicitly here.
+   Colours come from the @define-color block in libadwaita.css. */
+
+/* ---------- popover frame ---------- */
+popover.menu > contents,
+popover.menu.background > contents {
+  padding: 1px;
+  border-radius: 0;
+  color: @menu_fg_color;
+  background-color: @menu_bg_color;
+  border: 1px solid shade(@menu_bg_color, 0.72);
+  box-shadow: inset 0 0 0 1px shade(@menu_bg_color, 1.06), 0 2px 6px rgba(0, 0, 0, 0.30); }
+popover.menu > arrow,
+popover.menu.background > arrow {
+  background-color: @menu_bg_color;
+  border: 1px solid shade(@menu_bg_color, 0.72); }
+popover.menu > contents > stack > box,
+popover.menu > contents > stack > box > box,
+popover.menu > contents scrolledwindow > viewport > stack > box {
+  padding: 0;
+  border-spacing: 0; }
+
+/* ---------- menu items ---------- */
+popover.menu modelbutton {
+  min-height: 22px;
+  min-width: 40px;
+  margin: 0 1px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  color: @menu_fg_color;
+  background-color: transparent;
+  background-image: none;
+  text-shadow: none; }
+  popover.menu modelbutton:hover,
+  popover.menu modelbutton:selected,
+  popover.menu modelbutton:focus-visible,
+  popover.menu modelbutton:active {
+    color: @selected_focused_fg_color;
+    border-color: @selected_bg_color;
+    background-color: @selected_bg_color; }
+  popover.menu modelbutton:disabled,
+  popover.menu modelbutton:disabled label {
+    color: mix(#767978, @shift_bg_color, 0.10); }
+  popover.menu modelbutton accelerator {
+    margin-left: 18px;
+    color: alpha(currentColor, 0.55); }
+  popover.menu modelbutton:hover accelerator,
+  popover.menu modelbutton:selected accelerator {
+    color: alpha(@selected_focused_fg_color, 0.75); }
+  popover.menu modelbutton > check,
+  popover.menu modelbutton > radio {
+    min-height: 14px;
+    min-width: 14px;
+    margin: 0 6px 0 0; }
+  popover.menu modelbutton > arrow {
+    min-height: 13px;
+    min-width: 13px;
+    background: none;
+    -gtk-icon-size: 13px; }
+
+/* "< Back" title row of submenus */
+popover.menu modelbutton.title {
+  font-weight: bold;
+  border-bottom: 1px solid shade(@menu_bg_color, 0.84); }
+
+/* ---------- separators (dented look; options may override) ---------- */
+popover.menu separator {
+  min-height: 1px;
+  margin: 2px 1px;
+  background-color: shade(@menu_bg_color, 0.84);
+  box-shadow: 0 1px shade(@menu_bg_color, 1.07); }
+
+/* ---------- inline button rows (e.g. Files' zoom / view buttons) ---------- */
+popover.menu box.inline-buttons button,
+popover.menu .circular-buttons button,
+popover.menu .linked > button {
+  border-radius: 2px;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid shade(@menu_bg_color, 0.72);
+  color: @menu_fg_color;
+  background-color: shade(@menu_bg_color, 1.04);
+  box-shadow: none; }
+  popover.menu box.inline-buttons button:hover,
+  popover.menu .circular-buttons button:hover,
+  popover.menu .linked > button:hover {
+    color: @selected_focused_fg_color;
+    background-color: @selected_bg_color; }
+
+/* ---------- context menus have no arrow, square shadow ---------- */
+popover.menu.context-menu > contents {
+  box-shadow: inset 0 0 0 1px shade(@menu_bg_color, 1.06), 2px 3px 6px rgba(0, 0, 0, 0.30); }
